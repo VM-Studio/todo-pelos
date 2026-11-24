@@ -1674,23 +1674,55 @@ button:focus-visible {
   pointer-events: none;
 }
 
+.salon-slides {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* Cada foto se apila encima de la anterior; la activa aparece con un
+   fundido suave y un zoom muy leve mientras está en pantalla */
+.salon-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 1.4s ease-in-out,
+    transform 4.6s ease-out;
+}
+
+.salon-slide.is-activa {
+  opacity: 1;
+  transform: scale(1);
+}
+
 .salon-fondo-img {
+  display: block;
   width: 100%;
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: 50% 55%;
+  object-position: 50% 50%;
 }
 
-/* Transparencia: velo cálido que funde la foto con la paleta de la web */
+/* Transparencia leve: velo cálido y oscuro que funde las fotos con la
+   paleta de la web y mantiene el texto legible sin apagar la imagen */
 .salon-fondo::after {
   content: '';
   position: absolute;
   inset: 0;
   background:
     linear-gradient(to top, rgba(46, 35, 24, 0.55) 0%, rgba(46, 35, 24, 0) 45%),
-    linear-gradient(to bottom, rgba(233, 217, 195, 0.35) 0%, rgba(233, 217, 195, 0) 25%),
-    rgba(201, 162, 124, 0.12);
+    linear-gradient(to bottom, rgba(233, 217, 195, 0.3) 0%, rgba(233, 217, 195, 0) 25%),
+    rgba(46, 35, 24, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .salon-slide {
+    transform: none;
+    transition: opacity 0.6s ease;
+  }
 }
 
 .salon-contenido {
@@ -1787,7 +1819,7 @@ button:focus-visible {
   }
 
   .salon-fondo-img {
-    object-position: 38% 50%;
+    object-position: 50% 50%;
   }
 }
 

@@ -1,3 +1,16 @@
+El salón: fondo con 4 fotos que se van pasando
+
+- La foto fija de fondo de "El salón" pasó a ser un carrusel de 4 fotos del
+  local con fundido suave cada 3 segundos (y un zoom muy leve en cada foto).
+- Desktop usa las fotos horizontales (`compu-N.webp`) y el celular (≤ 820px) las
+  verticales (`celu-N.webp`); con `<picture>` cada dispositivo descarga solo las suyas.
+- Mismo velo cálido en las dos versiones, apenas más marcado para que el texto
+  se lea siempre sin apagar las fotos.
+- Solo rota mientras la sección está en pantalla y la pestaña visible.
+- Fotos optimizadas con `scripts/generar-salon.mjs` (originales en `_fuentes/salon/`).
+
+---
+
 Hero en alta calidad, colección de pelucas, sección El salón y pulido general
 
 - Hero (image sequence):

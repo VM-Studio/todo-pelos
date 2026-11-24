@@ -107,11 +107,29 @@
     </p>
   </section>
 
-  <!-- EL SALÓN — foto del local fija de fondo: la sección "pasa por
-       encima" de la imagen mientras se scrollea -->
+  <!-- EL SALÓN — fotos del local fijas de fondo que se van pasando
+       (fundido cada 3 s); la sección "pasa por encima" mientras se scrollea.
+       Celular (≤ 820px) carga las fotos verticales, desktop las horizontales. -->
   <section class="salon" id="salon" aria-labelledby="salon-titulo">
     <div class="salon-fondo" aria-hidden="true">
-      <img class="salon-fondo-img" src="/img/salon.webp" alt="" width="1920" height="1074" decoding="async" />
+      <div class="salon-slides">
+        <picture class="salon-slide is-activa">
+          <source media="(max-width: 820px)" srcset="/img/salon/celu-1.webp" width="1080" height="1919" />
+          <img class="salon-fondo-img" src="/img/salon/compu-1.webp" alt="" width="1920" height="1168" decoding="async" />
+        </picture>
+        <picture class="salon-slide">
+          <source media="(max-width: 820px)" srcset="/img/salon/celu-2.webp" width="1080" height="1919" />
+          <img class="salon-fondo-img" src="/img/salon/compu-2.webp" alt="" width="1920" height="1081" decoding="async" />
+        </picture>
+        <picture class="salon-slide">
+          <source media="(max-width: 820px)" srcset="/img/salon/celu-3.webp" width="1080" height="1919" />
+          <img class="salon-fondo-img" src="/img/salon/compu-3.webp" alt="" width="1920" height="960" decoding="async" />
+        </picture>
+        <picture class="salon-slide">
+          <source media="(max-width: 820px)" srcset="/img/salon/celu-4.webp" width="1080" height="1919" />
+          <img class="salon-fondo-img" src="/img/salon/compu-4.webp" alt="" width="1920" height="960" decoding="async" />
+        </picture>
+      </div>
     </div>
 
     <div class="salon-contenido">

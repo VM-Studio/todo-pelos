@@ -45,12 +45,12 @@ function initReveals() {
   });
 }
 
-/* ---------- El salón: leve zoom-out de la foto fija mientras se la recorre ---------- */
+/* ---------- El salón: leve zoom-out de las fotos fijas mientras se las recorre ---------- */
 function initSalon() {
-  const img = document.querySelector('.salon-fondo-img');
-  if (!img || reducedMotion) return;
+  const slides = document.querySelector('.salon-slides');
+  if (!slides || reducedMotion) return;
   gsap.fromTo(
-    img,
+    slides,
     { scale: 1.14 },
     {
       scale: 1,
@@ -65,9 +65,58 @@ function initSalon() {
   );
 }
 
+/* ---------- El salón: las fotos de fondo se van pasando cada 3 s ----------
+   Solo rota mientras la sección está en pantalla y la pestaña visible, así
+   al llegar siempre se ve un fundido completo y no se gasta batería. */
+const SALON_INTERVALO = 3000;
+
+function initSalonSlides() {
+  const slides = gsap.utils.toArray('.salon-slide');
+  const seccion = document.querySelector('#salon');
+  if (slides.length < 2 || !seccion) return;
+
+  let actual = 0;
+  let timer = null;
+  let enPantalla = false;
+
+  const siguiente = () => {
+    const prox = (actual + 1) % slides.length;
+    const img = slides[prox].querySelector('img');
+    /* mostrar la próxima recién cuando está decodificada (sin parpadeo) */
+    const listo = img && img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+    listo.then(() => {
+      slides[actual].classList.remove('is-activa');
+      slides[prox].classList.add('is-activa');
+      actual = prox;
+    });
+  };
+
+  const arrancar = () => {
+    if (timer || !enPantalla || document.hidden) return;
+    timer = setInterval(siguiente, SALON_INTERVALO);
+  };
+  const parar = () => {
+    clearInterval(timer);
+    timer = null;
+  };
+
+  new IntersectionObserver(
+    ([entry]) => {
+      enPantalla = entry.isIntersecting;
+      enPantalla ? arrancar() : parar();
+    },
+    { threshold: 0.05 }
+  ).observe(seccion);
+
+  document.addEventListener('visibilitychange', () => {
+    document.hidden ? parar() : arrancar();
+  });
+}
+
 export function initSections() {
   initReveals();
   initSalon();
+  initSalonSlides();
   /* El contenido nuevo cambia las alturas: recalcular triggers del hero */
   ScrollTrigger.refresh();
 }
