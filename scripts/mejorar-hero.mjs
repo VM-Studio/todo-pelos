@@ -11,10 +11,10 @@ const OUT = process.argv[2] ?? 'public';
 const REV = 'b245483'; // commit con los frames originales
 
 const SETS = [
-  { dir: 'seq', width: 1920, height: 1080, quality: 86, sharpen: { sigma: 0.8, m1: 0.6, m2: 2.2 } },
-  /* Mobile: los originales traen ruido de compresión; un enfoque más
-     liviano y q72 mantiene la secuencia en ~10MB sin que se note */
-  { dir: 'seq-mobile', width: 1080, height: 1920, quality: 72, sharpen: { sigma: 0.6, m1: 0.3, m2: 1.2 } },
+  { dir: 'seq', width: 1920, height: 1080, quality: 90, sharpen: { sigma: 0.8, m1: 0.6, m2: 2.2 } },
+  /* Mobile: los originales traen ruido de compresión; enfoque más
+     liviano y q80 (~12MB): menos bloques visibles que con q72 */
+  { dir: 'seq-mobile', width: 1080, height: 1920, quality: 80, sharpen: { sigma: 0.6, m1: 0.3, m2: 1.2 } },
 ];
 
 for (const set of SETS) {

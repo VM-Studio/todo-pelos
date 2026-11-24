@@ -1,3 +1,19 @@
+Hero: scroll fluido y más calidad en la secuencia
+
+- Se acabó la traba al scrollear: antes cada frame se decodificaba en el momento
+  de dibujarlo, en medio del scroll (~10 cuadros por segundo). Ahora:
+  - los frames se bajan comprimidos en orden grueso → fino;
+  - se decodifican fuera del hilo principal (`createImageBitmap`), solo los
+    cercanos a la posición actual y hacia donde va el scroll (memoria acotada,
+    también en celular); nunca se dibuja un frame sin decodificar;
+  - el dibujo va en `requestAnimationFrame` con suavizado propio y fundido entre
+    frames vecinos, así el movimiento es continuo;
+  - el canvas usa la resolución justa (densidad de pantalla sin pasar la de la imagen).
+  Resultado medido: ~60 cuadros por segundo en desktop y celular.
+- Más calidad: frames desktop a webp q90 (8.5MB) y celular a q80 (13MB, antes q72).
+
+---
+
 El salón: fondo con 4 fotos que se van pasando
 
 - La foto fija de fondo de "El salón" pasó a ser un carrusel de 4 fotos del
