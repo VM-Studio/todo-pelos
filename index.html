@@ -384,30 +384,118 @@
         Cada servicio, <em>antes y después.</em>
       </h2>
       <p class="section-subtitulo">
-        Resultados reales de nuestras clientas. Tocá una foto para verla en grande.
+        Resultados reales de nuestras clientas. Tocá una foto para verla en grande o un video para escucharlo.
       </p>
     </header>
 
-    <div class="ad-galeria">
-      <button class="ad-foto ad-foto--cuadrada" type="button" data-ad-foto="1"
-        aria-label="Ver en grande: antes y después, se agregó volumen">
-        <img src="/img/antes-despues/volumen.webp"
-          alt="Antes y después de un tratamiento que agregó volumen a un pelo rubio" width="1254" height="1254"
-          loading="lazy" decoding="async" />
-      </button>
-      <div class="ad-columna">
-        <button class="ad-foto" type="button" data-ad-foto="0"
-          aria-label="Ver en grande: antes y después de extensiones">
-          <img src="/img/antes-despues/extensiones.webp"
-            alt="Antes y después de la colocación de extensiones en pelo rubio" width="1280" height="853"
-            loading="lazy" decoding="async" />
-        </button>
-        <button class="ad-foto" type="button" data-ad-foto="2"
-          aria-label="Ver en grande: antes y después de un alisado">
-          <img src="/img/antes-despues/alisado.webp"
-            alt="Antes y después de un alisado en pelo castaño con reflejos" width="1280" height="853"
-            loading="lazy" decoding="async" />
-        </button>
+    <div class="ad-carrusel" aria-roledescription="carrusel" aria-label="Antes y después: fotos y videos del salón">
+      <div class="ad-pista" tabindex="0">
+
+        <!-- 1 · fotos -->
+        <div class="ad-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
+          <button class="ad-foto ad-foto--grande" type="button" data-ad-foto="1"
+            aria-label="Ver en grande: antes y después, se agregó volumen">
+            <span class="ad-fondo" style="background-image: url('/img/antes-despues/volumen.webp')" aria-hidden="true"></span>
+            <img src="/img/antes-despues/volumen.webp"
+              alt="Antes y después de un tratamiento que agregó volumen a un pelo rubio" width="1254" height="1254"
+              loading="lazy" decoding="async" />
+          </button>
+          <div class="ad-columna">
+            <button class="ad-foto" type="button" data-ad-foto="0"
+              aria-label="Ver en grande: antes y después de extensiones">
+              <span class="ad-fondo" style="background-image: url('/img/antes-despues/extensiones.webp')" aria-hidden="true"></span>
+              <img src="/img/antes-despues/extensiones.webp"
+                alt="Antes y después de la colocación de extensiones en pelo rubio" width="1280" height="853"
+                loading="lazy" decoding="async" />
+            </button>
+            <button class="ad-foto" type="button" data-ad-foto="2"
+              aria-label="Ver en grande: antes y después de un alisado">
+              <span class="ad-fondo" style="background-image: url('/img/antes-despues/alisado.webp')" aria-hidden="true"></span>
+              <img src="/img/antes-despues/alisado.webp"
+                alt="Antes y después de un alisado en pelo castaño con reflejos" width="1280" height="853"
+                loading="lazy" decoding="async" />
+            </button>
+          </div>
+        </div>
+
+        <!-- 2 · extensiones en video + plumas + pony tail -->
+        <div class="ad-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 3">
+          <button class="ad-foto ad-video ad-foto--grande" type="button" data-fit="contain" data-titulo="Extensiones de 55 cm" aria-pressed="false"
+            aria-label="Activar sonido: Extensiones de 55 cm">
+            <span class="ad-fondo" style="background-image: url('/img/antes-despues/extensiones-55cm.webp')" aria-hidden="true"></span>
+            <video data-dur="10" src="/img/antes-despues/extensiones-55cm.mp4" poster="/img/antes-despues/extensiones-55cm.webp" muted loop
+              playsinline preload="none" width="576" height="1024" aria-label="Clienta antes y después de colocarse extensiones de 55 centímetros de largo"></video>
+            <span class="ad-sonido" aria-hidden="true">
+              <svg class="ad-icono-mute" viewBox="0 0 24 24" width="16" height="16"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+              <svg class="ad-icono-sonido" viewBox="0 0 24 24" width="16" height="16"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+              <span class="ad-sonido-texto">Tocá para escuchar</span>
+            </span>
+            <span class="ad-etiqueta" aria-hidden="true">Extensiones de 55 cm</span>
+          </button>
+          <div class="ad-columna">
+            <button class="ad-foto ad-video" type="button" data-fit="cover" data-titulo="Plumas para el cabello" aria-pressed="false"
+            aria-label="Activar sonido: Plumas para el cabello">
+            <video data-dur="6" src="/img/antes-despues/plumas.mp4" poster="/img/antes-despues/plumas.webp" muted loop
+              playsinline preload="none" width="576" height="1024" aria-label="Plumas naturales colocadas en un pelo rubio ondulado"></video>
+            <span class="ad-sonido" aria-hidden="true">
+              <svg class="ad-icono-mute" viewBox="0 0 24 24" width="16" height="16"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+              <svg class="ad-icono-sonido" viewBox="0 0 24 24" width="16" height="16"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+              <span class="ad-sonido-texto">Tocá para escuchar</span>
+            </span>
+            <span class="ad-etiqueta" aria-hidden="true">Plumas para el cabello</span>
+          </button>
+            <button class="ad-foto" type="button" data-ad-foto="3" data-fit="contain"
+              aria-label="Ver en grande: pony tail colocado">
+              <span class="ad-fondo" style="background-image: url('/img/antes-despues/pony-tail.webp')" aria-hidden="true"></span>
+              <img src="/img/antes-despues/pony-tail.webp"
+                alt="Clienta con un pony tail rubio colocado en el salón" width="932" height="1038"
+                loading="lazy" decoding="async" />
+              <span class="ad-etiqueta" aria-hidden="true">Pony tail</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 · cristales + extensiones adhesivas + reservar -->
+        <div class="ad-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 3">
+          <button class="ad-foto ad-video ad-foto--grande" type="button" data-fit="contain" data-titulo="Cristales y brillo" aria-pressed="false"
+            aria-label="Activar sonido: Cristales y brillo">
+            <span class="ad-fondo" style="background-image: url('/img/antes-despues/cristales.webp')" aria-hidden="true"></span>
+            <video data-dur="18.9" src="/img/antes-despues/cristales.mp4" poster="/img/antes-despues/cristales.webp" muted loop
+              playsinline preload="none" width="464" height="832" aria-label="Clienta luciendo cristales en el cabello y el brillo en movimiento"></video>
+            <span class="ad-sonido" aria-hidden="true">
+              <svg class="ad-icono-mute" viewBox="0 0 24 24" width="16" height="16"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+              <svg class="ad-icono-sonido" viewBox="0 0 24 24" width="16" height="16"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+              <span class="ad-sonido-texto">Tocá para escuchar</span>
+            </span>
+            <span class="ad-etiqueta" aria-hidden="true">Cristales y brillo</span>
+          </button>
+          <div class="ad-columna">
+            <button class="ad-foto ad-video" type="button" data-fit="contain" data-titulo="Extensiones adhesivas" aria-pressed="false"
+            aria-label="Activar sonido: Extensiones adhesivas">
+            <span class="ad-fondo" style="background-image: url('/img/antes-despues/extensiones-adhesivas.webp')" aria-hidden="true"></span>
+            <video data-dur="9.2" src="/img/antes-despues/extensiones-adhesivas.mp4" poster="/img/antes-despues/extensiones-adhesivas.webp" muted loop
+              playsinline preload="none" width="512" height="896" aria-label="Colocación de extensiones adhesivas, del antes al resultado final"></video>
+            <span class="ad-sonido" aria-hidden="true">
+              <svg class="ad-icono-mute" viewBox="0 0 24 24" width="16" height="16"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+              <svg class="ad-icono-sonido" viewBox="0 0 24 24" width="16" height="16"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+              <span class="ad-sonido-texto">Tocá para escuchar</span>
+            </span>
+            <span class="ad-etiqueta" aria-hidden="true">Extensiones adhesivas</span>
+          </button>
+            <a class="ad-foto ad-cta" data-href="waAntesDespues" href="#" target="_blank" rel="noopener">
+              <span class="ad-cta-eyebrow">Tu turno</span>
+              <span class="ad-cta-titulo">¿Querés tu <em>después</em>?</span>
+              <span class="ad-cta-boton">Reservar por WhatsApp <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="ad-controles">
+        <button class="ad-flecha ad-prev" type="button" aria-label="Anterior">&#8592;</button>
+        <div class="ad-puntos" role="tablist" aria-label="Elegir diapositiva"></div>
+        <button class="ad-flecha ad-next" type="button" aria-label="Siguiente">&#8594;</button>
       </div>
     </div>
 

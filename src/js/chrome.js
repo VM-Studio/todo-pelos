@@ -121,6 +121,7 @@ function fillContacto() {
     mapsUrl: DATOS.mapsUrl,
     wa: waLink(),
     waPelucas: waLink('Hola! Quiero consultar por las pelucas disponibles.'),
+    waAntesDespues: waLink('Hola! Vi los antes y después y quiero reservar un turno.'),
     instagramUrl: `https://instagram.com/${DATOS.instagram}`,
   };
 

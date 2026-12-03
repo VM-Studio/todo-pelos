@@ -1,3 +1,26 @@
+Antes y después en carrusel con videos + dirección con número
+
+- Dirección: ahora es "Av. Constitución 688, Del Viso". El link y el mapa de
+  Google Maps usan la dirección completa (Del Viso, Pilar, CP B1669) para que
+  el pin caiga en el número exacto (Ruta 26 a la altura de Domingo Matheu).
+- "Antes y después" pasa a ser un carrusel automático de 3 pantallas con el
+  mismo patrón (pieza grande a la izquierda + dos chicas a la derecha),
+  intercalando fotos y videos:
+  1. Fotos: volumen, extensiones, alisado.
+  2. Video extensiones 55 cm, video plumas, foto pony tail.
+  3. Video cristales y brillo, video extensiones adhesivas, tarjeta
+     "¿Querés tu después?" que abre WhatsApp.
+- Avanza solo; el puntito activo se llena como barra de progreso (en pantallas
+  con video espera a que se vea). Se frena con el mouse encima, si un video
+  tiene sonido, con el visor abierto, fuera de pantalla o con la pestaña oculta.
+- Videos en silencio y en loop mientras se ven; al tocar uno suena solo ese.
+  Las piezas verticales se ven enteras sobre un fondo difuminado de sí mismas.
+- Celular: una pieza por vez con la siguiente asomando, swipe + avance automático.
+- Videos y fotos optimizados con `scripts/generar-antes-despues.mjs`
+  (originales en `_fuentes/antes-despues/`).
+
+---
+
 Hero: scroll fluido y más calidad en la secuencia
 
 - Se acabó la traba al scrollear: antes cada frame se decodificaba en el momento

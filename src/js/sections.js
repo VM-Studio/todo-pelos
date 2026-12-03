@@ -21,7 +21,7 @@ function initReveals() {
     ['#salon .salon-card'],
     ['#servicios .section-head', '#servicios .servicio', '#servicios .servicios-cta-wrap'],
     ['#instagram .section-head', '#instagram .ig-reel', '#instagram .ig-cta-wrap'],
-    ['#antes-despues .section-head', '#antes-despues .ad-foto', '#antes-despues .comparador-caption'],
+    ['#antes-despues .section-head', '#antes-despues .ad-carrusel', '#antes-despues .comparador-caption'],
     ['#calidad .section-head', '#calidad .calidad-item', '#calidad .calidad-cierre'],
   ];
 

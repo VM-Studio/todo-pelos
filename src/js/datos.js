@@ -6,16 +6,18 @@ export const DATOS = {
   nombre: 'Todo Pelos',
   tagline: 'Hair & Beauty Salon',
   whatsapp: '5491112345678', // [NUMERO CON CODIGO DE PAIS]
-  direccion: 'Avenida Ingeniero Eduardo Madero, Del Viso',
+  direccion: 'Av. Constitución 688, Del Viso',
   horarios: 'Lunes a viernes de 9 a 18hs',
   instagram: 'todo.pelos', // sin @
+  // Dirección completa (con localidad, partido y CP) para que Google Maps
+  // marque el número exacto y no solo la avenida.
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=' +
-    encodeURIComponent('Avenida Ingeniero Eduardo Madero, Del Viso, Buenos Aires, Argentina'),
+    encodeURIComponent('Av. Constitución 688, B1669 Del Viso, Pilar, Provincia de Buenos Aires, Argentina'),
   mapsEmbedUrl:
     'https://www.google.com/maps?q=' +
-    encodeURIComponent('Avenida Ingeniero Eduardo Madero, Del Viso, Buenos Aires, Argentina') +
-    '&output=embed',
+    encodeURIComponent('Av. Constitución 688, B1669 Del Viso, Pilar, Provincia de Buenos Aires, Argentina') +
+    '&z=17&output=embed',
 };
 
 export const MENSAJE_WHATSAPP = 'Hola! Quiero reservar un turno';

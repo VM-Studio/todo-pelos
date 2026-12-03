@@ -30,7 +30,11 @@ export function createVisor(items, etiqueta = 'Galería') {
   `;
   document.body.appendChild(dialog);
 
-  if (typeof dialog.showModal !== 'function') return () => {};
+  if (typeof dialog.showModal !== 'function') {
+    const nada = () => {};
+    nada.dialog = dialog;
+    return nada;
+  }
 
   const img = dialog.querySelector('.visor-img');
   const caption = dialog.querySelector('.visor-caption');
@@ -109,5 +113,6 @@ export function createVisor(items, etiqueta = 'Galería') {
     if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
   });
 
+  abrir.dialog = dialog;
   return abrir;
 }
